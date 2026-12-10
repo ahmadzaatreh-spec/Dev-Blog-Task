@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
 import PostGrid from "@/components/PostGrid";
+import PostFilters from "@/components/PostFilters";
+import Pagination from "@/components/Pagination";
 
 import {
   getPosts,
-  getAuthors
+  getAuthors,
+  getCategories
 } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -34,14 +37,19 @@ export default async function PostsPage({
       ? requestedPage
       : 1;
 
-  const [result, authors] = await Promise.all([
+  const filters = {
+    q: params.q ?? "",
+    category: params.category ?? "",
+    author: params.author ?? ""
+  };
+
+  const [result, authors, categories] = await Promise.all([
     getPosts({
-      q: params.q,
-      category: params.category,
-      author: params.author,
+      ...filters,
       page
     }),
-    getAuthors()
+    getAuthors(),
+    getCategories()
   ]);
 
   const start =
@@ -58,15 +66,26 @@ export default async function PostsPage({
     <section className="posts-page">
       <h1 className="page-title">Posts</h1>
 
+      <PostFilters
+        authors={authors}
+        categories={categories}
+      />
+
       <PostGrid
         posts={result.posts}
         authors={authors}
       />
 
       <div className="posts-bottom">
-        <p className="posts-count">
+        <p className="posts-count" role="status">
           Showing {start}–{end} of {result.total} posts
         </p>
+
+        <Pagination
+          currentPage={result.page}
+          totalPages={result.totalPages}
+          filters={filters}
+        />
       </div>
     </section>
   );
