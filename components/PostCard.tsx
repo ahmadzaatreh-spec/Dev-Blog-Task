@@ -1,9 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-
-import AuthorAvatar from "./AuthorAvatar";
-
-import { formatDate, getPostGradient } from "@/lib/utils";
-
+import AuthorAvatar from "@/components/AuthorAvatar";
+import { formatDate } from "@/lib/utils";
 import type { Post, Author } from "@/lib/types";
 
 type PostCardProps = {
@@ -13,7 +11,7 @@ type PostCardProps = {
 
 export default function PostCard({
   post,
-  author
+  author,
 }: PostCardProps) {
   return (
     <article className="post-card">
@@ -21,29 +19,27 @@ export default function PostCard({
         href={`/posts/${post.id}`}
         className="post-card-link"
       >
-        <div
-          className="post-cover"
-          style={{
-            background: getPostGradient(post.id)
-          }}
-          aria-hidden="true"
-        />
+        <div className="post-cover">
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            sizes="(max-width: 767px) calc(100vw - 34px), (max-width: 1023px) calc((100vw - 70px) / 2), (max-width: 1039px) calc((100vw - 90px) / 3), 317px"
+            className="cover-image"
+          />
+        </div>
 
         <div className="post-content">
           <span className="category-badge">
             {post.category}
           </span>
 
-          <h2 className="post-title">
-            {post.title}
-          </h2>
+          <h2 className="post-title">{post.title}</h2>
 
           <div className="post-meta">
             <AuthorAvatar author={author} />
 
             <span>{author.name}</span>
-
-            <span aria-hidden="true">·</span>
 
             <time dateTime={post.createdAt}>
               {formatDate(post.createdAt)}

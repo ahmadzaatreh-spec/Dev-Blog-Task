@@ -862,3 +862,12 @@ button:disabled {
     text-align: left;
   }
 }
+.post-cover,
+.post-details-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-image {
+  object-fit: cover;
+}

@@ -1,39 +1,47 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
 import AuthorAvatar from "@/components/AuthorAvatar";
-
 import { getPostById, getAuthors } from "@/lib/api";
-import { formatDate, getPostGradient } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 type PostDetailsPageProps = {
-  params: Promise<{
-    id: string;
-  }>;
+  params: Promise<{ id: string }>;
 };
 
 export async function generateMetadata({
-  params
+  params,
 }: PostDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
-  const post = await getPostById(id);
+  const postId = Number(id);
+
+  if (!Number.isSafeInteger(postId) || postId <= 0) {
+    return { title: "Post not found" };
+  }
+
+  const post = await getPostById(postId);
 
   return {
-    title: post?.title ?? "Post not found"
+    title: post ? post.title : "Post not found",
   };
 }
 
 export default async function PostDetailsPage({
-  params
+  params,
 }: PostDetailsPageProps) {
   const { id } = await params;
+  const postId = Number(id);
+
+  if (!Number.isSafeInteger(postId) || postId <= 0) {
+    notFound();
+  }
 
   const [post, authors] = await Promise.all([
-    getPostById(id),
-    getAuthors()
+    getPostById(postId),
+    getAuthors(),
   ]);
 
   if (!post) {
@@ -41,7 +49,7 @@ export default async function PostDetailsPage({
   }
 
   const author = authors.find(
-    author => author.id === post.authorId
+    (author) => author.id === post.authorId
   );
 
   return (
@@ -51,13 +59,16 @@ export default async function PostDetailsPage({
       </Link>
 
       <article className="post-details">
-        <div
-          className="post-details-cover"
-          style={{
-            background: getPostGradient(post.id)
-          }}
-          aria-hidden="true"
-        />
+        <div className="post-details-cover">
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 819px) calc(100vw - 48px), 772px"
+            loading="eager"
+            className="cover-image"
+          />
+        </div>
 
         <div className="post-details-content">
           <span className="category-badge">
@@ -70,8 +81,7 @@ export default async function PostDetailsPage({
             {author && (
               <>
                 <AuthorAvatar author={author} />
-                <span>by {author.name}</span>
-                <span aria-hidden="true">·</span>
+                <span>{author.name}</span>
               </>
             )}
 
@@ -80,9 +90,7 @@ export default async function PostDetailsPage({
             </time>
           </div>
 
-          <p className="post-body">
-            {post.body}
-          </p>
+          <p className="post-body">{post.body}</p>
         </div>
       </article>
     </section>

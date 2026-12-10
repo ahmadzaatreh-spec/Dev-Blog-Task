@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  usePathname,
-  useRouter,
-  useSearchParams
-} from "next/navigation";
-
+import { useEffect, useState, useTransition } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Author, Category } from "@/lib/types";
 
 type PostFiltersProps = {
@@ -16,7 +11,7 @@ type PostFiltersProps = {
 
 export default function PostFilters({
   authors,
-  categories
+  categories,
 }: PostFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -26,78 +21,79 @@ export default function PostFilters({
   const category = searchParams.get("category") ?? "";
   const author = searchParams.get("author") ?? "";
 
- const [search, setSearch] = useState(query);
-const [previousQuery, setPreviousQuery] = useState(query);
+  const [search, setSearch] = useState(query);
+  const [selectedCategory, setSelectedCategory] = useState(category);
+  const [selectedAuthor, setSelectedAuthor] = useState(author);
+  const [previousParams, setPreviousParams] = useState(searchParams.toString());
+  const [isPending, startTransition] = useTransition();
 
-if (query !== previousQuery) {
-  setPreviousQuery(query);
-  setSearch(query);
-}
+  const currentParams = searchParams.toString();
+
+  if (!isPending && currentParams !== previousParams) {
+    setPreviousParams(currentParams);
+    setSearch(query);
+    setSelectedCategory(category);
+    setSelectedAuthor(author);
+  }
 
   useEffect(() => {
-    if (search.trim() === query) return;
+    if (
+      search.trim() === query &&
+      selectedCategory === category &&
+      selectedAuthor === author
+    ) {
+      return;
+    }
 
     const timeout = window.setTimeout(() => {
-      const params = new URLSearchParams(
-        searchParams.toString()
-      );
+      const params = new URLSearchParams();
 
       if (search.trim()) {
         params.set("q", search.trim());
-      } else {
-        params.delete("q");
       }
 
-      params.delete("page");
+      if (selectedCategory) {
+        params.set("category", selectedCategory);
+      }
+
+      if (selectedAuthor) {
+        params.set("author", selectedAuthor);
+      }
 
       const url = params.toString();
 
-      router.replace(
-        url ? `${pathname}?${url}` : pathname,
-        { scroll: false }
-      );
+      startTransition(() => {
+        router.replace(
+          url ? `${pathname}?${url}` : pathname,
+          { scroll: false }
+        );
+      });
     }, 300);
 
     return () => window.clearTimeout(timeout);
-  }, [search, query, searchParams, pathname, router]);
-
-  function updateFilter(
-    name: string,
-    value: string
-  ) {
-    const params = new URLSearchParams(
-      searchParams.toString()
-    );
-
-    if (value) {
-      params.set(name, value);
-    } else {
-      params.delete(name);
-    }
-
-    if (search.trim()) {
-      params.set("q", search.trim());
-    } else {
-      params.delete("q");
-    }
-
-    params.delete("page");
-
-    const url = params.toString();
-
-    router.replace(
-      url ? `${pathname}?${url}` : pathname,
-      { scroll: false }
-    );
-  }
+  }, [
+    search,
+    selectedCategory,
+    selectedAuthor,
+    query,
+    category,
+    author,
+    pathname,
+    router,
+  ]);
 
   function clearFilters() {
     setSearch("");
-    router.replace(pathname, { scroll: false });
+    setSelectedCategory("");
+    setSelectedAuthor("");
+
+    startTransition(() => {
+      router.replace(pathname, { scroll: false });
+    });
   }
 
   const hasFilters = Boolean(
-    search || category || author
+    search || selectedCategory || selectedAuthor
   );
 
   return (
@@ -124,22 +120,20 @@ if (query !== previousQuery) {
           placeholder="Search posts by title..."
           aria-label="Search posts by title"
           value={search}
-          onChange={event =>
-            setSearch(event.target.value)
-          }
+          onChange={(event) => setSearch(event.target.value)}
         />
       </div>
 
       <select
         aria-label="Filter by category"
-        value={category}
-        onChange={event =>
-          updateFilter("category", event.target.value)
+        value={selectedCategory}
+        onChange={(event) =>
+          setSelectedCategory(event.target.value)
         }
       >
         <option value="">All categories</option>
 
-        {categories.map(category => (
+        {categories.map((category) => (
           <option key={category} value={category}>
             {category}
           </option>
@@ -148,14 +142,14 @@ if (query !== previousQuery) {
 
       <select
         aria-label="Filter by author"
-        value={author}
-        onChange={event =>
-          updateFilter("author", event.target.value)
+        value={selectedAuthor}
+        onChange={(event) =>
+          setSelectedAuthor(event.target.value)
         }
       >
         <option value="">All authors</option>
 
-        {authors.map(author => (
+        {authors.map((author) => (
           <option key={author.id} value={author.id}>
             {author.name}
           </option>
