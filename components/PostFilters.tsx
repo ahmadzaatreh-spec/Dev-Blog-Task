@@ -26,11 +26,13 @@ export default function PostFilters({
   const category = searchParams.get("category") ?? "";
   const author = searchParams.get("author") ?? "";
 
-  const [search, setSearch] = useState(query);
+ const [search, setSearch] = useState(query);
+const [previousQuery, setPreviousQuery] = useState(query);
 
-  useEffect(() => {
-    setSearch(query);
-  }, [query]);
+if (query !== previousQuery) {
+  setPreviousQuery(query);
+  setSearch(query);
+}
 
   useEffect(() => {
     if (search.trim() === query) return;
