@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevBlog
+
+A responsive developer blog built with Next.js, React and TypeScript using the App Router.
+
+## Features
+
+- Custom REST API routes
+- Server-side data fetching
+- Search by post title
+- Category and author filtering
+- URL-based pagination and filters
+- Dynamic post details
+- Custom post not found page
+- Separate About layout
+- Lazy-loaded About details
+- Optimized cover images using Next.js Image
+- Responsive mobile, tablet and desktop layouts
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Code Quality
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npx tsc --noEmit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Endpoint | Description |
+|---|---|
+| `/api/posts` | Paginated and filtered posts |
+| `/api/posts/[id]` | Individual post |
+| `/api/authors` | All authors |
+| `/api/categories` | All categories |
 
-## Deploy on Vercel
+## Environment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The API defaults to `http://localhost:3000/api`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For a different server address, configure `API_BASE_URL` in `.env.local`.
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- CSS
+- Picsum Photos
