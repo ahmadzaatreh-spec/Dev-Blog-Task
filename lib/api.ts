@@ -7,7 +7,36 @@ import type {
 } from "./types";
 
 const BASE_URL =
-  process.env.API_BASE_URL ?? "http://localhost:3000/api";
+  process.env.API_BASE_URL ?? "http://127.0.0.1:8000";
+
+type BackendPost = {
+  id: number;
+  title: string;
+  body: string;
+  category: Category;
+  author_id: number;
+  cover_image: string | null;
+  created_at: string;
+};
+
+type BackendPostsResponse = {
+  items: BackendPost[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+function mapPost(post: BackendPost): Post {
+  return {
+    id: post.id,
+    title: post.title,
+    body: post.body,
+    category: post.category,
+    authorId: post.author_id,
+    coverImage: post.cover_image ?? "",
+    createdAt: post.created_at
+  };
+}
 
 async function handleResponse<T>(
   response: Response
@@ -42,13 +71,23 @@ export async function getPosts({
   }
 
   params.set("page", String(page));
+  params.set("page_size", "6");
 
   const response = await fetch(
     `${BASE_URL}/posts?${params.toString()}`,
     { cache: "no-store" }
   );
 
-  return handleResponse<PostsResponse>(response);
+  const data =
+    await handleResponse<BackendPostsResponse>(response);
+
+  return {
+    posts: data.items.map(mapPost),
+    total: data.total,
+    page: data.page,
+    pageSize: data.page_size,
+    totalPages: Math.ceil(data.total / data.page_size)
+  };
 }
 
 export async function getPostById(
@@ -63,7 +102,9 @@ export async function getPostById(
     return null;
   }
 
-  return handleResponse<Post>(response);
+  const data = await handleResponse<BackendPost>(response);
+
+  return mapPost(data);
 }
 
 export async function getAuthors(): Promise<Author[]> {

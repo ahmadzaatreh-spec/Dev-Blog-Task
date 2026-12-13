@@ -21,7 +21,7 @@ export default function PostCard({
       >
         <div className="post-cover">
           <Image
-            src={post.coverImage}
+            src={post.coverImage || "/placeholder.svg"}
             alt={post.title}
             fill
             sizes="(max-width: 767px) calc(100vw - 34px), (max-width: 1023px) calc((100vw - 70px) / 2), (max-width: 1039px) calc((100vw - 90px) / 3), 317px"

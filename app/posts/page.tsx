@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import PostGrid from "@/components/PostGrid";
 import PostFilters from "@/components/PostFilters";
 import Pagination from "@/components/Pagination";
+import CreatePostDialog from "@/components/CreatePostDialog";
+
 
 import {
   getPosts,
@@ -64,7 +66,14 @@ export default async function PostsPage({
 
   return (
     <section className="posts-page">
-      <h1 className="page-title">Posts</h1>
+      <div className="posts-header">
+        <h1 className="page-title">Posts</h1>
+
+        <CreatePostDialog
+          authors={authors}
+          categories={categories}
+        />
+      </div>
 
       <PostFilters
         authors={authors}

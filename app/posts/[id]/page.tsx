@@ -61,7 +61,7 @@ export default async function PostDetailsPage({
       <article className="post-details">
         <div className="post-details-cover">
           <Image
-            src={post.coverImage}
+            src={post.coverImage || "/placeholder.svg"}
             alt={post.title}
             fill
             sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 819px) calc(100vw - 48px), 772px"
