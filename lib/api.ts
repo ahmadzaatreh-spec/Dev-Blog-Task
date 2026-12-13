@@ -33,7 +33,11 @@ function mapPost(post: BackendPost): Post {
     body: post.body,
     category: post.category,
     authorId: post.author_id,
-    coverImage: post.cover_image ?? "",
+    coverImage:
+    post.cover_image?.startsWith("https://") ||
+    post.cover_image?.startsWith("http://")
+    ? post.cover_image
+    : "/placeholder.svg",
     createdAt: post.created_at
   };
 }

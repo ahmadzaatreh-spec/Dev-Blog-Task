@@ -21,7 +21,7 @@ export default function PostGrid({
 
   return (
     <div className="post-grid">
-      {posts.map(post => {
+      {posts.map((post, index) => {
         const author = authors.find(
           author => author.id === post.authorId
         );
@@ -33,6 +33,7 @@ export default function PostGrid({
             key={post.id}
             post={post}
             author={author}
+            priority={index === 0}
           />
         );
       })}

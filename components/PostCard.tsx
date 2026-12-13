@@ -7,11 +7,13 @@ import type { Post, Author } from "@/lib/types";
 type PostCardProps = {
   post: Post;
   author: Author;
+  priority?: boolean;
 };
 
 export default function PostCard({
   post,
   author,
+  priority = false
 }: PostCardProps) {
   return (
     <article className="post-card">
@@ -24,8 +26,8 @@ export default function PostCard({
             src={post.coverImage || "/placeholder.svg"}
             alt={post.title}
             fill
-            sizes="(max-width: 767px) calc(100vw - 34px), (max-width: 1023px) calc((100vw - 70px) / 2), (max-width: 1039px) calc((100vw - 90px) / 3), 317px"
-            className="cover-image"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            loading={priority ? "eager" : "lazy"}
           />
         </div>
 

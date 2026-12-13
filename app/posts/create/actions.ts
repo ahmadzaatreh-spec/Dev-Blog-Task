@@ -8,7 +8,7 @@ export async function createPost(formData: FormData) {
     body: String(formData.get("body")),
     category: String(formData.get("category")),
     author_id: Number(formData.get("author_id")),
-    cover_image: String(formData.get("cover_image") || "") || null
+    cover_image: String(formData.get("cover_image") ?? "").trim() || null,
   };
 
   const response = await fetch(
