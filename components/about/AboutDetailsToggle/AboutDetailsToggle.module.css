@@ -1,0 +1,33 @@
+.about-details-toggle {
+  margin-top: 16px;
+}
+
+.details-toggle-button {
+  padding: 9px 16px;
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.details-toggle-button:hover {
+  background: var(--primary-hover);
+}
+
+.details-toggle-button.expanded {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.details-toggle-button.expanded:hover {
+  background: var(--background);
+}
+
+@media (max-width: 767px) {
+  .about-details-toggle {
+    text-align: center;
+  }
+}

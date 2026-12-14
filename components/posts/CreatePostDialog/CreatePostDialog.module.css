@@ -1,0 +1,118 @@
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.create-post-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(680px,calc(100% - 32px));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.create-post-dialog::backdrop {
+  background: rgb(15 23 42 / .6);
+}
+
+.dialog-content {
+  padding: 24px;
+}
+
+.dialog-header {
+  margin-bottom: 20px;
+}
+
+.dialog-header button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.form-actions button:not([data-primary]) {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.create-post-form fieldset {
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.create-post-form label {
+  display: block;
+  font-weight: 600;
+}
+
+.create-post-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.create-post-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.create-post-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+@media (max-width:600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-content {
+    padding: 16px;
+  }
+}
