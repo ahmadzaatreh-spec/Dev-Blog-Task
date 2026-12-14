@@ -1,10 +1,26 @@
-import type { Post } from "./mock-data";
+export type Author = {
+  id: number;
+  name: string;
+  role: string;
+};
 
-export type {
-  Post,
-  Author,
-  Category
-} from "./mock-data";
+export type Category =
+  | "CSS"
+  | "React"
+  | "Testing"
+  | "TypeScript"
+  | "Performance"
+  | "Career";
+
+export type Post = {
+  id: number;
+  title: string;
+  body: string;
+  category: Category;
+  coverImage: string;
+  authorId: number;
+  createdAt: string;
+};
 
 export type PostsResponse = {
   posts: Post[];

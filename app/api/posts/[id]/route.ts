@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { posts } from "@/lib/mock-data";
+
 
 type RouteContext = {
   params: Promise<{

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { posts } from "@/lib/mock-data";
+
 
 const PAGE_SIZE = 6;
 
