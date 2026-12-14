@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AuthorAvatar from "@/components/AuthorAvatar";
+
+import CoverImage from "@/components/shared/CoverImage/CoverImage";
+import Badge from "@/components/shared/Badge/Badge";
+import AuthorAvatar from "@/components/shared/AuthorAvatar/AuthorAvatar";
+import RouteError from "@/components/shared/RouteError/RouteError";
+
 import { getPostById, getAuthors } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+import styles from "./Details.module.css";
 
 type PostDetailsPageProps = {
   params: Promise<{ id: string }>;
 };
 
 export async function generateMetadata({
-  params,
+  params
 }: PostDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
   const postId = Number(id);
@@ -22,15 +26,30 @@ export async function generateMetadata({
     return { title: "Post not found" };
   }
 
-  const post = await getPostById(postId);
+  try {
+    const post = await getPostById(postId);
 
-  return {
-    title: post ? post.title : "Post not found",
-  };
+    return {
+      title: post ? post.title : "Post not found"
+    };
+  } catch {
+    return {
+      title: "Service unavailable"
+    };
+  }
+}
+
+async function loadPostDetails(postId: number) {
+  const [post, authors] = await Promise.all([
+    getPostById(postId),
+    getAuthors()
+  ]);
+
+  return { post, authors };
 }
 
 export default async function PostDetailsPage({
-  params,
+  params
 }: PostDetailsPageProps) {
   const { id } = await params;
   const postId = Number(id);
@@ -39,45 +58,49 @@ export default async function PostDetailsPage({
     notFound();
   }
 
-  const [post, authors] = await Promise.all([
-    getPostById(postId),
-    getAuthors(),
-  ]);
+  let data: Awaited<ReturnType<typeof loadPostDetails>>;
+
+  try {
+    data = await loadPostDetails(postId);
+  } catch {
+    return <RouteError />;
+  }
+
+  const { post, authors } = data;
 
   if (!post) {
     notFound();
   }
 
   const author = authors.find(
-    (author) => author.id === post.authorId
+    author => author.id === post.authorId
   );
 
   return (
-    <section className="post-details-page">
-      <Link href="/posts" className="back-link">
+    <section className={styles["post-details-page"]}>
+      <Link
+        href="/posts"
+        className={styles["back-link"]}
+      >
         ← Back to posts
       </Link>
 
-      <article className="post-details">
-        <div className="post-details-cover">
-         <Image
-            src={post.coverImage || "/placeholder.svg"}
+      <article className={styles["post-details"]}>
+        <div className={styles["post-details-cover"]}>
+          <CoverImage
+            src={post.coverImage}
             alt={post.title}
-            width={800}
-            height={450}
-            sizes="100vw"
-            loading="eager"
+            detail
+            eager
           />
         </div>
 
-        <div className="post-details-content">
-          <span className="category-badge">
-            {post.category}
-          </span>
+        <div className={styles["post-details-content"]}>
+          <Badge>{post.category}</Badge>
 
           <h1>{post.title}</h1>
 
-          <div className="post-details-meta">
+          <div className={styles["post-details-meta"]}>
             {author && (
               <>
                 <AuthorAvatar author={author} />
@@ -90,7 +113,9 @@ export default async function PostDetailsPage({
             </time>
           </div>
 
-          <p className="post-body">{post.body}</p>
+          <p className={styles["post-body"]}>
+            {post.body}
+          </p>
         </div>
       </article>
     </section>

@@ -1,0 +1,21 @@
+.route-state {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.route-state p {
+  margin: 12px 0;
+}
+
+.skeleton {
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+.skeleton-line {
+  height: 18px;
+  width: 80%;
+  margin: 8px 0;
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
-import AuthorAvatar from "@/components/AuthorAvatar";
-import AboutDetailsToggle from "@/components/AboutDetailsToggle";
+import AuthorAvatar from "@/components/shared/AuthorAvatar/AuthorAvatar";
+import AboutDetailsToggle from "@/components/about/AboutDetailsToggle/AboutDetailsToggle";
+import RouteError from "@/components/shared/RouteError/RouteError";
 
 import {
   getAuthors,
@@ -9,33 +10,50 @@ import {
   getCategories
 } from "@/lib/api";
 
+import styles from "./About.module.css";
+
 export const metadata: Metadata = {
   title: "About"
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function AboutPage() {
+async function loadAboutData() {
   const [authors, posts, categories] = await Promise.all([
     getAuthors(),
     getPosts(),
     getCategories()
   ]);
 
+  return { authors, posts, categories };
+}
+
+export default async function AboutPage() {
+  let data: Awaited<ReturnType<typeof loadAboutData>>;
+
+  try {
+    data = await loadAboutData();
+  } catch {
+    return <RouteError />;
+  }
+
+  const { authors, posts, categories } = data;
+
   return (
-    <article className="about-card">
-      <p className="about-description">
+    <article className={styles["about-card"]}>
+      <p className={styles["about-description"]}>
         devblog is a small blog where our team shares
         what we learn about CSS, React, TypeScript,
         testing and performance.
       </p>
 
-      <section className="team-section">
+      <section className={styles["team-section"]}>
         <h2>The team</h2>
 
-        <div className="team-grid">
+        <div className={styles["team-grid"]}>
           {authors.map(author => (
-            <div key={author.id} className="team-member">
+            <div
+              key={author.id}
+              className={styles["team-member"]}
+            >
               <AuthorAvatar author={author} />
               <span>{author.name}</span>
             </div>

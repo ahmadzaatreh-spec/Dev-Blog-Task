@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 
-import PostGrid from "@/components/PostGrid";
-import PostFilters from "@/components/PostFilters";
-import Pagination from "@/components/Pagination";
-import CreatePostDialog from "@/components/CreatePostDialog";
+import PostGrid from "@/components/posts/PostGrid/PostGrid";
+import PostFilters from "@/components/posts/PostFilters/PostFilters";
+import Pagination from "@/components/posts/Pagination/Pagination";
+import CreatePostDialog from "@/components/posts/CreatePostDialog/CreatePostDialog";
+import RouteError from "@/components/shared/RouteError/RouteError";
 
+import { blogService } from "@/lib/api";
+import { loadPostsPage } from "@/lib/server/blog-service";
 
-import {
-  getPosts,
-  getAuthors,
-  getCategories
-} from "@/lib/api";
+import styles from "./Posts.module.css";
 
 export const metadata: Metadata = {
   title: "Posts"
 };
-
-export const dynamic = "force-dynamic";
 
 type PostsPageProps = {
   searchParams: Promise<{
@@ -45,14 +42,18 @@ export default async function PostsPage({
     author: params.author ?? ""
   };
 
-  const [result, authors, categories] = await Promise.all([
-    getPosts({
+  let data: Awaited<ReturnType<typeof loadPostsPage>>;
+
+  try {
+    data = await loadPostsPage(blogService, {
       ...filters,
       page
-    }),
-    getAuthors(),
-    getCategories()
-  ]);
+    });
+  } catch {
+    return <RouteError />;
+  }
+
+  const { result, authors, categories } = data;
 
   const start =
     result.total === 0
@@ -65,9 +66,11 @@ export default async function PostsPage({
   );
 
   return (
-    <section className="posts-page">
-      <div className="posts-header">
-        <h1 className="page-title">Posts</h1>
+    <section className={styles["posts-page"]}>
+      <div className={styles["posts-header"]}>
+        <h1 className={styles["page-title"]}>
+          Posts
+        </h1>
 
         <CreatePostDialog
           authors={authors}
@@ -85,8 +88,8 @@ export default async function PostsPage({
         authors={authors}
       />
 
-      <div className="posts-bottom">
-        <p className="posts-count" role="status">
+      <div className={styles["posts-bottom"]}>
+        <p className={styles["posts-count"]} role="status">
           Showing {start}–{end} of {result.total} posts
         </p>
 

@@ -1,8 +1,9 @@
+import layoutStyles from "./Layout.module.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar/Navbar";
+import Footer from "@/components/layout/Footer/Footer";
 
 import "./globals.css";
 
@@ -26,7 +27,7 @@ export default function RootLayout({
       <body>
         <Navbar />
 
-        <main className="main-content">
+        <main className={layoutStyles["main-content"]}>
           {children}
         </main>
 

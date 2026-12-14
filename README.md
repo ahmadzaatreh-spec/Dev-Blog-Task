@@ -1,52 +1,23 @@
-# DevBlog
+# DevBlog — refactored frontend
 
-A responsive developer blog built with Next.js, React and TypeScript using the App Router.
+Based on the uploaded Dec 10 frontend archive and subsequent conversation changes. Keep your existing FastAPI backend and JSON data; this archive does not replace them. Expected API: GET /posts returns {items,total,page,page_size}, GET /posts/{id} returns snake_case PostRead, GET /authors and /categories return arrays, POST /posts accepts PostCreate. Run backend on port 8000.
 
-## Features
+## Run
 
-- Custom REST API routes
-- Server-side data fetching
-- Search by post title
-- Category and author filtering
-- URL-based pagination and filters
-- Dynamic post details
-- Custom post not found page
-- Separate About layout
-- Lazy-loaded About details
-- Optimized cover images using Next.js Image
-- Responsive mobile, tablet and desktop layouts
+Copy .env.example to .env.local (adjust URL if needed), npm ci, npm run dev. Verify with npx tsc --noEmit, npm run lint, npm run build. Dependency installation was blocked by unavailable npm cache in the review environment; these checks have not been run successfully here.
 
-## Getting Started
+## Architecture
 
-Install dependencies:
+lib/server/blog-service.ts defines BlogService and factory with injected fetch transport and URL. loadPostsPage accepts a BlogService, allowing substitution of a fake. lib/api.ts is the server-only composition root. React cache deduplicates detail/reference requests within a render. Next fetch caches post lists/details for 60 seconds, authors/categories for 300 seconds; free-text search and writes are uncached. Server Action updateTag invalidates post data immediately, and revalidatePath refreshes posts/about. External backend changes may remain cached until revalidation. Cached pages may still display during an outage; uncached failures reach route error boundaries. No automatic retry for writes.
 
-```bash
-npm ci
-```
+Components are grouped by layout, posts, about and shared. Native dialog uses pending and error state. Cover images use the existing picsum.photos allowlist; unsupported or missing existing images fall back to a local SVG. New submissions reject unsupported hosts. To support other hosts, configure an explicit allowlist in both service and next.config.ts.
 
-Start the development server:
+## Manual verification
 
-```bash
-npm run dev
-```
+Start both servers. Check listing, search, filters, pagination, details, about totals, dialog cancel/Escape, successful publish with/without cover, invalid cover, backend unavailable on uncached search, retry after restart, unknown post 404, mobile layout. Verify saved JSON and reload. Existing backend JSON storage is not a production database; authentication and concurrent-write safety remain separate work.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Styling architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Component and route styles are scoped with colocated CSS Modules. `app/globals.css` contains only design tokens, resets, global accessibility rules and modal scroll locking. Loading states reuse the post layout and card modules. Shared avatar size overrides use an explicit data attribute. No additional styling dependency is required.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each component has its own directory with its TSX and CSS module where applicable. Shared feedback styles remain in RouteError/Feedback.module.css and are reused by loading routes.

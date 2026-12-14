@@ -1,0 +1,13 @@
+.create-post-btn {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.create-post-btn:hover {
+  background: var(--primary-hover);
+}
