@@ -5,9 +5,9 @@
 .about-banner {
   padding: 24px 32px 32px;
   background: linear-gradient(
-  110deg,
-  #4f46e5,
-  #9333ea
+    110deg,
+    #4f46e5,
+    #9333ea
   );
   color: white;
 }
@@ -46,11 +46,12 @@
 }
 
 .team-section {
-  margin-top: 12px;
+  margin-top: 24px;
+  margin-bottom: 24px;
 }
 
 .team-section h2 {
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   font-size: 15px;
   font-weight: 700;
 }
@@ -58,22 +59,54 @@
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .team-member {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  padding: 16px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   text-align: center;
-  font-size: 12px;
 }
 
 .team-member [data-avatar] {
   width: 42px;
   height: 42px;
   font-size: 14px;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.author-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.author-role {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.author-post-count {
+  margin-top: 4px;
+  padding: 5px 12px;
+  background: rgba(147, 51, 234, 0.1);
+  color: inherit;
+  border: 1px solid rgba(147, 51, 234, 0.25);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 @media (max-width: 767px) {
@@ -103,19 +136,16 @@
 
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 8px;
+    gap: 10px;
   }
 
   .team-member {
-    flex-direction: row;
-    text-align: left;
-    gap: 6px;
-    font-size: 11px;
+    padding: 14px 8px;
   }
 
   .team-member [data-avatar] {
-    width: 28px;
-    height: 28px;
-    font-size: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
   }
 }

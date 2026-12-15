@@ -189,19 +189,25 @@ export function createBlogService(
     },
 
     async getAuthors() {
-      const response = await request(
-        '/authors',
-        referenceCache
-      );
+  const response = await request(
+    '/authors',
+    { cache: 'no-store' }
+  );
 
-      const data = await json<Author[]>(response);
+  const data = await json<Author[]>(response);
 
-      if (!Array.isArray(data)) {
-        throw new Error('Invalid authors response');
-      }
+  if (
+    !Array.isArray(data) ||
+    !data.every(author =>
+      Number.isInteger(author.total_posts) &&
+      author.total_posts >= 0
+    )
+  ) {
+    throw new Error('Invalid authors response');
+  }
 
-      return data;
-    },
+  return data;
+},
 
     async getCategories() {
       const response = await request(

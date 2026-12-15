@@ -55,7 +55,19 @@ export default async function AboutPage() {
               className={styles["team-member"]}
             >
               <AuthorAvatar author={author} />
-              <span>{author.name}</span>
+
+              <div className={styles["author-info"]}>
+                <span className={styles["author-name"]}>
+                  {author.name}
+                </span>
+
+                
+
+                <span className={styles["author-post-count"]}>
+                  {author.total_posts}{" "}
+                  {author.total_posts === 1 ? "post" : "posts"}
+                </span>
+              </div>
             </div>
           ))}
         </div>

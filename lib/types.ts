@@ -1,4 +1,4 @@
-export type Author = { id: number; name: string; role: string };
+export type Author = { id: number; name: string; role: string; total_posts: number };
 export type Category = "CSS" | "React" | "Testing" | "TypeScript" | "Performance" | "Career";
 export type Post = { id: number; title: string; body: string; category: Category; coverImage: string; authorId: number; createdAt: string };
 export type PostsResponse = { posts: Post[]; total: number; page: number; pageSize: number; totalPages: number };
