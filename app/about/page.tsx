@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import AuthorAvatar from "@/components/shared/AuthorAvatar/AuthorAvatar";
 import AboutDetailsToggle from "@/components/about/AboutDetailsToggle/AboutDetailsToggle";
@@ -7,7 +8,8 @@ import RouteError from "@/components/shared/RouteError/RouteError";
 import {
   getAuthors,
   getPosts,
-  getCategories
+  getCategories,
+  getCurrentUser
 } from "@/lib/api";
 
 import styles from "./About.module.css";
@@ -27,6 +29,24 @@ async function loadAboutData() {
 }
 
 export default async function AboutPage() {
+  const user = await getCurrentUser().catch(() => null);
+
+  if (!user) {
+    return (
+      <article className={styles["about-card"]}>
+        <p className={styles["about-description"]}>
+          devblog is a small blog where our team shares
+          what we learn about CSS, React, TypeScript,
+          testing and performance.
+        </p>
+
+        <p>Log in to explore our team and blog statistics.</p>
+
+        <Link href="/login">Log in</Link>
+      </article>
+    );
+  }
+
   let data: Awaited<ReturnType<typeof loadAboutData>>;
 
   try {
@@ -60,8 +80,6 @@ export default async function AboutPage() {
                 <span className={styles["author-name"]}>
                   {author.name}
                 </span>
-
-                
 
                 <span className={styles["author-post-count"]}>
                   {author.total_posts}{" "}

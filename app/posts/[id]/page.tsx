@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,7 @@ import RouteError from "@/components/shared/RouteError/RouteError";
 
 import { getPostById, getAuthors } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
+import { requireUser } from "@/lib/server/guards";
 
 import styles from "./Details.module.css";
 
@@ -19,6 +21,8 @@ type PostDetailsPageProps = {
 export async function generateMetadata({
   params
 }: PostDetailsPageProps): Promise<Metadata> {
+  await requireUser();
+
   const { id } = await params;
   const postId = Number(id);
 
@@ -51,6 +55,8 @@ async function loadPostDetails(postId: number) {
 export default async function PostDetailsPage({
   params
 }: PostDetailsPageProps) {
+  await requireUser();
+
   const { id } = await params;
   const postId = Number(id);
 

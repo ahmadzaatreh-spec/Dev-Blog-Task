@@ -8,11 +8,18 @@ import styles from "./Feedback.module.css";
 import buttonStyles from "../Button/Button.module.css";
 
 type RouteErrorProps = {
+  title?: string;
+  message?: string;
   reset?: () => void;
 };
 
-export default function RouteError({ reset }: RouteErrorProps) {
+export default function RouteError({
+  title = "Unable to load this page",
+  message = "Something went wrong. Please try again later.",
+  reset,
+}: RouteErrorProps) {
   const router = useRouter();
+
   const [pending, startTransition] = useTransition();
 
   function handleRetry() {
@@ -23,13 +30,13 @@ export default function RouteError({ reset }: RouteErrorProps) {
   }
 
   return (
-    <section className={styles["route-state"]} role="alert">
-      <h1>Unable to load this page</h1>
+    <section
+      className={styles["route-state"]}
+      role="alert"
+    >
+      <h1>{title}</h1>
 
-      <p>
-        The blog service is currently unavailable.
-        Please try again later.
-      </p>
+      <p>{message}</p>
 
       <Button
         className={buttonStyles["create-post-btn"]}
