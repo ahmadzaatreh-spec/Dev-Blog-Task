@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import PostGrid from "@/components/posts/PostGrid/PostGrid";
@@ -8,6 +9,7 @@ import RouteError from "@/components/shared/RouteError/RouteError";
 
 import { blogService } from "@/lib/api";
 import { loadPostsPage } from "@/lib/server/blog-service";
+import { requireUser } from "@/lib/server/guards";
 
 import styles from "./Posts.module.css";
 
@@ -27,6 +29,8 @@ type PostsPageProps = {
 export default async function PostsPage({
   searchParams
 }: PostsPageProps) {
+  const user = await requireUser();
+
   const params = await searchParams;
 
   const requestedPage = Number(params.page ?? "1");
@@ -72,10 +76,12 @@ export default async function PostsPage({
           Posts
         </h1>
 
-        <CreatePostDialog
-          authors={authors}
-          categories={categories}
-        />
+        {user.role === "admin" && (
+          <CreatePostDialog
+            authors={authors}
+            categories={categories}
+          />
+        )}
       </div>
 
       <PostFilters

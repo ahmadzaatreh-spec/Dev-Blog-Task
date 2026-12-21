@@ -1,7 +1,9 @@
+
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 14px 32px;
   background: var(--surface);
@@ -21,6 +23,7 @@
 .navbar nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -40,6 +43,24 @@
   font-weight: 600;
 }
 
+.signup-link {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signup-link:hover {
+  opacity: 0.85;
+}
+
+.navbar a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 @media (max-width: 767px) {
   .navbar {
     padding: 12px 16px;
@@ -49,7 +70,12 @@
     font-size: 18px;
   }
 
-  .nav-link {
+  .navbar nav {
+    gap: 6px;
+  }
+
+  .nav-link,
+  .signup-link {
     padding: 5px 10px;
     font-size: 12px;
   }
