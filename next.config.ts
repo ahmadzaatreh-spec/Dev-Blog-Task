@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  
   cacheComponents: false,
-
   poweredByHeader: false,
 
   images: {
